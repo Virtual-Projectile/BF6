@@ -1,0 +1,1178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>Virtual Projectile | BF6 Ballistics</title><style>
+:root{color-scheme:light;--bg:#ffffff;--panel:#ffffff;--line:#d3d3d3;--ink:#000000;--muted:#000000;--accent:#000000}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Times New Roman", Times, serif}main{max-width:1020px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.kicker{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(24px,5vw,36px);margin:3px 0;line-height:1.2}h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;margin:18px 0 8px}.small,small{color:var(--muted);font-size:12px}.tag{border:1px solid var(--line);border-radius:4px;padding:5px 8px;color:var(--muted);white-space:nowrap;font-size:11px}nav{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:18px}button{font:inherit;color:var(--ink);background:#f5f5f5;border:1px solid var(--line);border-radius:6px;padding:9px 13px;cursor:pointer;touch-action:manipulation}nav button{background:none;border:0;border-radius:0;white-space:nowrap;color:var(--muted);border-bottom:2px solid transparent}nav button.active{border-color:var(--accent);color:var(--ink)}.primary{background:var(--accent);color:#000000;border-color:var(--accent);font-weight:700}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:12px;color:var(--muted);font-weight:650}select,input{display:block;width:100%;padding:11px 9px;border:1px solid #b5b5b5;background:#ffffff;color:var(--ink);border-radius:6px;margin-top:5px;font:16px "Times New Roman", Times, serif;min-width:0}input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{background:#fafafa;padding:12px;border:1px solid #dedede;border-radius:7px;min-width:0}.metric strong{display:block;font-size:clamp(20px,4vw,30px);font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere}.metric small{display:block}.metric.hero strong{color:var(--accent)}.warning{margin-top:10px;color:#000000;font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chart-wrap{position:relative;width:100%;height:270px}canvas{width:100%;height:100%;display:block}.scroll{overflow:auto;max-height:430px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;position:sticky;top:0;background:var(--panel)}td:first-child,th:first-child{text-align:left}a{color:var(--accent)}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer}p{margin:8px 0 14px}footer{font-size:11px;color:var(--muted);padding:10px 0 24px}.hidden,[hidden]{display:none!important}.pass{color:#000000}.fail{color:#000000}@media(max-width:600px){main{padding:12px}.grid{grid-template-columns:1fr}.two{gap:9px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}.chart-wrap{height:245px}header .tag{display:none}nav button{padding:9px 10px;font-size:13px}}
+
+.intro{padding:22px}.big{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:9px 0 14px}.timeline{border-left:2px solid var(--line);padding-left:17px}.timeline article{position:relative;padding:9px 0 12px}.timeline article:before{content:'';position:absolute;left:-23px;top:15px;width:10px;height:10px;background:var(--accent);border-radius:50%;border:2px solid var(--panel)}.timeline h3{margin:3px 0 6px;font-size:15px}.timeline p{margin:6px 0}.guide p{border-bottom:1px solid var(--line);padding-bottom:10px}.guide p:last-child{border:0;padding:0}.eq{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:7px 12px;background:#fafafa;border:1px solid var(--line);padding:12px;border-radius:6px;align-items:center}.eq span{color:var(--muted);font-size:12px}.eq code{font-size:13px;overflow-wrap:anywhere}.callout{border-left:2px solid var(--accent);padding:10px 12px;margin:10px 0 16px;background:#fafafa}.callout p{margin:4px 0}.textbtn{background:transparent;border:0;padding:0 3px;color:var(--accent);font-size:inherit;text-decoration:underline}.inspect{background:#fafafa;border:1px solid var(--line);padding:10px;border-radius:6px;margin:8px 0;font-variant-numeric:tabular-nums}.inspectgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.inspectgrid strong{display:block;font-size:14px;overflow-wrap:anywhere}.inspectgrid small{display:block}.inspecthead{font-size:13px;margin-bottom:8px;color:var(--accent);font-weight:700}.scrub{display:flex;align-items:center;gap:8px;margin:10px 0}.scrub button{min-width:39px;min-height:38px;padding:4px 10px}.scrub input[type=range]{flex:1;width:0;min-width:0;padding:0;margin:0;accent-color:var(--accent);height:32px;touch-action:pan-y}.chart-wrap canvas{touch-action:none;cursor:crosshair}.charthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.charthead h3{margin:0}.charthead select{margin:0}.recordchart{height:300px}.note-body{white-space:pre-wrap;overflow-wrap:anywhere}.note-ref{font-size:11px;color:var(--muted)}.recordnote{white-space:normal;min-width:160px;text-align:left}.sourcebox{white-space:pre-wrap;overflow-wrap:anywhere}.note-title{font-size:13px}.note-block{margin-top:12px}.note-block details:last-child{border-bottom:0}@media(max-width:600px){.intro{padding:14px}.inspectgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.recordchart{height:265px}.eq{grid-template-columns:1fr 1.45fr}.eq code{font-size:12px}}
+.context-note{display:block;color:var(--muted);font-size:11px;font-style:italic;line-height:1.45;margin-top:7px;font-weight:400}.context-note:empty{display:none}.db-note{margin:5px 0 12px}.db-note:last-child{margin-bottom:0}.metric .context-note{font-size:11px}.help-label{font-size:11px;color:var(--muted);font-weight:400;margin-top:4px;display:block} 
+
+.weapon-dot,.record-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dot);flex:none;vertical-align:1px;margin-right:6px}.weapon-dot{width:10px;height:10px}.weapon-label{display:flex;align-items:center;gap:4px}.weapon-label .weapon-dot{margin-right:1px}#weapon{border-left:3px solid var(--weapon-color,var(--accent))}.metric.hero strong,#plotread .inspecthead{color:var(--weapon-color,var(--accent))}.record-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:10px 0;font-size:11px;color:var(--muted)}.record-legend span{white-space:nowrap}.cover-copy h2{margin-top:0}.cover-copy h3{margin-top:19px}.cover-copy p{margin-bottom:10px}.cover-copy .guide p{padding-bottom:0;border:0;margin:7px 0}.cover-copy .facts{font-size:12px;color:var(--muted);padding:9px 0;border-block:1px solid var(--line);margin:14px 0}.cover-copy .actions{margin:14px 0 0}
+#velocity{font-size:clamp(17px,3.2vw,25px)}
+.metric-unit{font-size:.65em;font-weight:650;white-space:nowrap}
+
+/* Editorial light theme */
+:root{--bg:#fff;--panel:#fff;--line:#d3d3d3;--ink:#000;--muted:#000;--accent:#000}
+body{font:16px/1.5 "Times New Roman",Times,serif}
+main{max-width:1020px;padding:24px}
+header{align-items:flex-end;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #000}
+.kicker{font-weight:400;letter-spacing:1.5px;font-size:11px}
+h1{font-weight:700;letter-spacing:-.025em;font-size:clamp(27px,5vw,40px)}
+h2{font-size:21px;line-height:1.25}h3{font-size:16px}
+.small,small{font-size:13px}.tag{border-radius:0;font-size:12px}
+nav{gap:12px;margin-bottom:20px}nav button{font-size:15px;padding:9px 8px}nav button.active{font-weight:700;border-color:#000}
+button,select,input{border-radius:2px;font-family:inherit;color:#000}button{background:#fff}button:hover{background:#f3f3f3}.primary{background:#000;color:#fff}.primary:hover{background:#252525}
+.panel{border-radius:2px;padding:18px;margin-bottom:16px;box-shadow:none}
+.metric{border-radius:0;background:#fff;border-color:#d3d3d3;padding:12px}
+.metric.hero strong,#plotread .inspecthead{color:#000}.metric.hero{border-top:3px solid var(--weapon-color,#000)}
+label{font-size:14px;font-weight:400}select,input{background:#fff}input[type=range]{accent-color:#000}
+.eq,.callout,.inspect{background:#fafafa;border-radius:0}.eq code,code{font-family:inherit}.callout{border-left-color:#000}
+.inspecthead{color:#000}.inspectgrid strong{font-size:15px}.context-note,.metric .context-note,.help-label{font-size:12px}
+table{font-size:14px}th{font-size:12px;font-weight:700}.record-legend{font-size:12px}
+.weapon-dot,.record-dot{border:1px solid #383838;box-sizing:border-box;width:10px;height:10px}.weapon-dot{width:11px;height:11px}
+.cover-copy{border:0;padding:0 0 12px;max-width:760px}.cover-copy h2{font-size:23px}.cover-copy h3{margin-top:22px}.cover-copy .facts{font-size:13px}.cover-copy .guide p{margin:8px 0}
+a{color:#000;text-decoration:underline;text-underline-offset:2px}.warning{font-style:italic}.pass,.fail{color:#000}
+@media(max-width:600px){main{padding:14px}header{margin-bottom:12px}nav{gap:2px;margin-bottom:16px}nav button{font-size:13px;padding:8px 8px}.panel{padding:12px}.cover-copy{padding:0 0 10px}.metric{padding:10px}.inspectgrid strong{font-size:14px}}
+/* The calculator alone inherits the active rifle's accent. */
+#calc{--accent:var(--weapon-color,#000)}
+#calc .metric strong{color:var(--weapon-color,#000)}
+#calc .metric{border-top:2px solid var(--weapon-color,#000)}
+#calc .metric small{color:#000}
+#calc .inspecthead{color:var(--weapon-color,#000)}
+#calc .textbtn{color:var(--weapon-color,#000)}
+#calc .build-stat{display:block;margin-top:7px;line-height:1.35;font-size:13px}#calc .build-stat span{display:block}#calc .build-stat strong{display:block;font-size:17px;font-weight:600;color:var(--weapon-color,#000);overflow-wrap:anywhere}#calc .build-stat strong.increased{color:#00802c}#calc .build-stat strong.decreased{color:#c41b25}
+#calc .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#calc .ammo-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+/* Compact attachment indicators, aligned in three fixed slots. */
+.db-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0}.db-name{min-width:0}.db-summary-icons{display:inline-grid;grid-template-columns:repeat(4,24px);gap:5px;flex:none;align-items:center;justify-items:center;color:#000}.db-icon{width:24px;height:34px;display:inline-block;vertical-align:middle;flex:none}.db-icon svg{display:block;width:100%;height:100%}.db-icon-absent{visibility:hidden}.db-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 8px;font-size:12px;align-items:center}.db-legend>span{display:inline-flex;align-items:center;gap:4px}#db summary{display:flex;align-items:center;gap:8px;list-style:none}#db summary::-webkit-details-marker{display:none}#db summary::before{content:'▸';font-size:13px;flex:none}#db details[open]>summary::before{content:'▾'}@media(max-width:380px){.db-summary-icons{gap:3px;grid-template-columns:repeat(4,21px)}.db-icon{width:21px}.db-summary{gap:4px}}
+
+/* Compact, contiguous attachment indicators and optional key. */
+.db-summary-icons{display:inline-flex;gap:3px;align-items:center;justify-content:flex-end;flex:none}
+.db-summary-icons:empty{display:none}
+.db-icon{width:10px;height:27px}
+.db-icon-0{width:20px}.db-icon-1{width:12.5px}
+.db-key{padding:8px 0 4px;border:0;font-size:12px}
+.db-key>summary{width:fit-content;text-decoration:underline;text-underline-offset:2px}
+.db-key .db-legend{margin:7px 0 4px;gap:5px 13px}
+.db-footnotes{margin-top:10px}.db-footnotes p{font-size:12px;margin:6px 0;line-height:1.45}
+
+/* Compact masthead on working tabs */
+.compact-masthead{display:none;font-size:14px;font-weight:700;line-height:1.25}
+#masthead.compact{padding-bottom:8px;margin-bottom:5px}
+#masthead.compact .full-masthead{display:none}
+#masthead.compact .compact-masthead{display:block}
+.credits{line-height:1.5;margin:8px 0 10px}
+.bound-key{display:inline-block;width:9px;height:9px;border:1.5px solid #333;border-radius:50%;vertical-align:1px;background:#fff;box-sizing:border-box}
+#recordread .record-date-label{white-space:nowrap;font-size:clamp(9px,2.8vw,12px)}
+
+/* Keep record values compact without changing the calculator typography. */
+#records .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+#records .record-distance-value{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#records .metric .record-distance-value{font-size:clamp(15px,4.3vw,26px)}
+#records .record-clarification{display:block;font-size:11px;line-height:1.3;margin-top:3px;overflow-wrap:normal}
+#records .record-clarification[hidden]{display:none!important}
+
+#records .metrics .metric{display:flex;flex-direction:column}
+#records .metrics .metric.record-winner{border-color:color-mix(in srgb,var(--winner-color) 60%,white);box-shadow:0 0 10px color-mix(in srgb,var(--winner-color) 28%,transparent)}
+#records .metrics .metric.record-winner .winner-name{color:var(--winner-color);font-weight:700}
+#records .metrics .record-clarification{font-style:italic;font-size:10px;line-height:1.3;white-space:nowrap}
+#records #true-holder,#records #display-holder{margin-top:auto;padding-top:3px;white-space:nowrap}
+#records .record-clarification{font-style:italic;font-size:10px}
+#records #recordsbody td{height:38px;white-space:nowrap;vertical-align:middle}
+#records #recordsbody .recordnote{min-width:0;text-align:left}
+#records .note-toggle{padding:0;border:0;background:none;font:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;color:#000}
+#record-note-dialog{font:15px/1.5 "Times New Roman",Times,serif;color:#000;background:#fff;border:1px solid #aaa;padding:16px;width:min(420px,calc(100% - 32px));max-height:80vh;overflow:auto}
+#record-note-dialog::backdrop{background:rgba(0,0,0,.25)}
+#record-note-dialog h3{margin:0;font-size:16px}
+#record-note-dialog p{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+#record-note-dialog .note-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#record-note-dialog button{padding:3px 8px;border:1px solid #aaa;border-radius:0;background:#fff}
+
+/* Responsive desktop workspace. Narrow viewports retain the original layout. */
+@media (min-width: 1080px) {
+  main {max-width: 1540px; padding: 30px 36px;}
+  nav {gap: 22px; margin-bottom: 22px;}
+  nav button {padding: 10px 10px; font-size: 16px;}
+  #masthead.compact {padding-bottom: 12px; margin-bottom: 8px;}
+  .compact-masthead {font-size: 17px;}
+  #calc:not([hidden]) {display:grid; grid-template-columns:minmax(340px, 0.85fr) minmax(0, 1.65fr); grid-template-areas:"build curve" "results curve" "table table"; gap:18px; align-items:start;}
+  #calc > .panel {min-width:0; margin:0;}
+  #calc > .panel:nth-child(1) {grid-area:build;}
+  #calc > .panel:nth-child(2) {grid-area:results;}
+  #calc > .panel:nth-child(3) {grid-area:curve; align-self:stretch; display:flex; flex-direction:column;}
+  #calc > .panel:nth-child(4) {grid-area:table;}
+  #calc .grid {grid-template-columns:1fr; gap:12px;}
+  #calc .grid select {margin-top:4px;}
+  #calc .result-grid {gap:10px;}
+  #calc .metric strong {font-size:clamp(19px,2vw,27px);}
+  #calc .chart-wrap {height:420px; min-height:350px; flex:1 0 420px;}
+  #calc .inspectgrid {grid-template-columns:repeat(3,minmax(0,1fr));}
+  #calc > .panel:nth-child(3) > .two {grid-template-columns:minmax(0,1fr) minmax(170px,230px);}
+  #calc > .panel:nth-child(4) .two {grid-template-columns:200px max-content;}
+  #calc > .panel:nth-child(4) .scroll {max-height:470px;}
+  #records .recordchart {height:430px;}
+  #records .metrics {max-width:740px; gap:16px;}
+  #records .record-clarification {font-size:12px;}
+  #records .record-distance-value {font-size:28px;}
+  #records .inspectgrid {grid-template-columns:repeat(4,minmax(0,1fr));}
+  #records .scroll {max-height:530px;}
+  #records .record-legend {gap:7px 20px;}
+  #data:not([hidden]) {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start;}
+  #data > .panel {min-width:0;margin:0;}
+  #data > .panel:first-child {grid-row:span 2;}
+  #data > .panel:nth-child(3) {grid-column:2;}
+  #data .scroll {max-height:none;}
+  #docs > .panel {max-width:1000px;}
+  .cover-copy {max-width:850px;}
+  footer {margin-top:16px;}
+}
+
+/* Historical calculator settings: collapsed by default. */
+.build-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 8px;margin-bottom:12px}
+.build-heading h2{margin:0}.version-details{border:0;padding:0;min-width:0;justify-self:end;text-align:right;grid-column:2;grid-row:1}
+.version-details summary{font-size:12px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;list-style:none;line-height:1.5;padding:2px 0}
+.version-details summary::-webkit-details-marker{display:none}.version-details summary:before{content:'+ ';text-decoration:none}.version-details[open] summary:before{content:'− '}
+.version-details[open]{grid-column:1/-1;grid-row:auto;justify-self:stretch;text-align:left;margin-top:5px}.version-details[open] summary{text-align:right}
+.version-controls{padding:7px 0 3px;border-bottom:1px solid var(--line)}.version-controls select{margin-top:3px;font-size:14px}.version-controls p{margin:6px 0 5px;font-size:11px;line-height:1.35}
+#version-summary.historical-active{font-weight:bold;text-decoration:underline}.version-active-note{font-size:11px;line-height:1.35;margin:0 0 8px;color:#000;font-style:italic}
+.custom-toggle{display:flex;align-items:center;gap:7px;margin:8px 0 4px;font-weight:normal}.custom-toggle input{width:auto;margin:0;accent-color:#000}.custom-toggle input:focus{outline-offset:2px}#custom-build .context-note{margin:5px 0 0}#custom-error:empty{display:none}#custom-error{margin:5px 0 0}#calc.custom-invalid>.panel:not(:first-child){opacity:.45;pointer-events:none} </style></head><body><main><header id="masthead"><div class="full-masthead"><div class="kicker">Virtual Projectile / Battlefield 6</div><h1>Ballistic Calculator</h1><div class="small">Version 4.0</div></div><div class="tag full-masthead">Local data</div><div class="compact-masthead" role="heading" aria-level="1">Virtual Projectile's Battlefield 6 Ballistic Calculator</div></header><nav aria-label="Sections"><button class="active" data-tab="cover">Welcome</button><button data-tab="calc">Calculator</button><button data-tab="data">Database</button><button data-tab="records">World Records</button><button data-tab="docs">Methodology</button></nav>
+<section id="cover"><div class="panel cover-copy"><h2>Welcome</h2>
+<p>This is Virtual Projectile's Battlefield 6 Ballistic Calculator. I originally built this tool to better understand the game's sniping mechanics and determine how far each weapon could shoot.</p>
+<p>The calculator has since expanded to include historical balance changes, custom weapon configurations and a history of the longest recorded headshots in Battlefield 6.</p>
+<h3>Overview</h3>
+<p>Three main factors determine how far a bullet can travel:</p>
+<ul style="padding-left:1.3em;line-height:1.45">
+<li><b>Muzzle Velocity:</b> The initial speed of the bullet, determined by the weapon and barrel attachment.</li>
+<li><b>Drag:</b> The rate at which the bullet slows down. Standard ammunition generally has a drag coefficient of <span data-value="standard"></span>, while Match Grade uses <span data-value="match"></span>.</li>
+<li><b>Projectile Lifetime:</b> How long a bullet exists before disappearing. For most sniper rifles, this is <span data-value="life"></span> seconds.</li>
+</ul>
+<p>Gravity is consistent across weapons at <span data-value="gravity"></span> m/s².</p>
+<p>The original model was developed through in-game testing, with an average range prediction error of approximately 0.25%. The underlying weapon values were later confirmed through datamining.</p>
+<h3>Method</h3>
+<p>The calculator simulates bullet flight at <span data-value="rate"></span> Hz, advancing the projectile one tick at a time in increments of 1/<span data-value="rate"></span>th of a second. At each tick, the calculator updates the bullet's velocity, acceleration, distance traveled and vertical drop.</p>
+<p>Drag is quadratic, meaning the deceleration is proportional to the square of the bullet's velocity. A bullet traveling twice as fast experiences four times as much deceleration from drag. As the bullet slows down, the effect of drag becomes progressively weaker.</p>
+<p>Although the game's actual simulation rate is unconfirmed, the <span data-value="rate"></span> Hz method closely matches observed in-game results.</p>
+<button class="textbtn" data-go="docs"><i>Full methodology</i></button>
+<h3>Using the Calculator</h3><div class="guide">
+<p><b>Ballistic Calculator:</b> Select a weapon, barrel, ammunition and target distance. Use the interactive charts to inspect the bullet throughout its flight. Advanced options allow you to explore previous patches or enter custom weapon values.</p>
+<p><b>Database:</b> A breakdown of weapon statistics, attachments, ammunition and balance changes.</p>
+<p><b>World Record History:</b> A chronological history of long-range headshots. The chart focuses on true distance rather than displayed distance, which can be affected by player movement after firing. Where true distance is unknown, the theoretical maximum is used as an upper bound.</p>
+<p><b>Methodology:</b> A detailed explanation of the calculations and simulation mechanics.</p></div><h3>Credits</h3><div class="credits"><div>Research and development: Virtual Projectile</div><div>Data confirmation: Temporyal</div><div>Record data and verification: Virtual Projectile and BigE1293</div></div><p class="small"><a href="https://www.youtube.com/@virtualprojectile" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="mailto:virtualprojectile@gmail.com">Email</a> · The calculator works offline; video links require internet.</p></div></section><section id="calc" hidden><div class="panel"><div class="build-heading"><h2>Weapon Build</h2><details id="version-details" class="version-details"><summary id="version-summary">Advanced</summary><div class="version-controls"><label>Game Version<select id="gameversion"></select></label><p id="version-note" class="context-note"></p><label class="custom-toggle"><input type="checkbox" id="custommode"> Custom Weapon</label></div></details></div><p id="version-active-note" class="version-active-note" hidden></p><div class="grid" id="standard-build"><label><span class="weapon-label"><span id="weaponswatch" class="weapon-dot" aria-hidden="true"></span>Weapon</span><select id="weapon"></select></label><label>Barrel attachment<select id="barrel"></select><span class="context-note" id="barrelnote"></span><span class="build-stat"><span>Muzzle velocity</span><strong id="velocity">—</strong></span></label><label>Ammunition<select id="ammo"></select><span class="ammo-stats"><span class="build-stat"><span>Drag coefficient</span><strong id="drag">—</strong></span><span class="build-stat"><span>Projectile lifetime</span><strong id="life">—</strong></span></span><span class="context-note" id="ammonote"></span></label></div><div id="custom-build" hidden><div class="grid"><label>Muzzle Velocity (m/s)<input id="custom-v" type="number" inputmode="decimal" min="0" step="any"></label><label>Drag Coefficient (≤ 0)<input id="custom-drag" type="number" inputmode="decimal" max="0" step="any"></label><label>Projectile Lifetime (s)<input id="custom-life" type="number" inputmode="decimal" min="0" step="any"></label></div><p class="context-note" id="custom-limit-note"></p><p id="custom-error" class="warning" role="status"></p></div><div style="margin-top:12px;max-width:320px"><label>Range (m)<input id="range" type="number" min="0" step="any" value="100" inputmode="decimal"></label></div><div class="actions"><button id="reset">Reset defaults</button></div></div>
+<div class="panel"><h2>Results</h2><div class="metrics result-grid"><div class="metric"><small>Maximum Range</small><strong id="max">—</strong><small class="context-note">Distance traveled before the projectile despawns.</small></div><div class="metric"><small>Time of Flight</small><strong id="flight">—</strong><small class="context-note" id="flightnote">Time to reach the entered target range.</small></div><div class="metric"><small>Drop</small><strong id="flightdrop">—</strong><small class="context-note">Vertical drop at the entered range.</small></div><div class="metric"><small>Remaining Velocity</small><strong id="flightvelocity">—</strong><small class="context-note">Projectile speed at the entered range.</small></div></div><div id="warning" class="warning" role="status"></div><small>Range is evaluated at the first simulation tick that reaches the target. <button class="textbtn" data-go="docs">Methodology</button></small></div>
+<div class="panel"><div class="two" style="align-items:center"><h2 style="margin:0">Simulation Curve</h2><label><span class="hidden">Chart metric</span><select id="chart"><option value="x">Distance vs. Time</option><option value="drop">Drop (m)</option><option value="v">Velocity (m/s)</option><option value="t">Flight time (s)</option><option value="a">Acceleration (m/s²)</option></select></label></div><div class="chart-wrap"><canvas id="plot" tabindex="0" aria-label="Projectile simulation chart. Drag or use arrow keys to inspect a tick."></canvas></div><div id="plotread" class="inspect" aria-live="off"></div><div class="scrub"><button id="tickprev" aria-label="Previous tick">−</button><input id="tickscrub" type="range" min="0" max="720" value="0" aria-label="Simulation tick"><button id="ticknext" aria-label="Next tick">+</button></div><small>Use the slider to inspect discrete ticks. The dashed line marks the requested range. The curve ends at projectile expiration. Drop is measured relative to the initial flight path.</small><small id="chartnote" class="context-note"></small></div>
+<div class="panel"><h2>Simulation Table</h2><div class="two"><label>Distance step (m)<select id="step"><option>25</option><option selected>50</option><option>100</option><option>200</option></select></label><div class="actions" style="align-items:end"><button id="csv">Export tick CSV</button></div></div><div class="scroll" style="margin-top:10px"><table><thead><tr><th>Range (m)</th><th>Time (s)</th><th>Velocity (m/s)</th><th>Drop (m)</th></tr></thead><tbody id="simtable"></tbody></table></div></div></section>
+<section id="data" hidden><div class="panel"><h2>Weapon Database</h2><div id="db"></div><details class="db-key"><summary>Icon key</summary><div id="dblegend" class="db-legend" aria-label="Attachment icon legend"></div></details><div class="db-footnotes"><p class="small">Muzzle velocities are calculated at full precision; the in-game display rounds down to whole m/s. Standard ammunition refers to rounds without a match-grade or weapon-specific drag coefficient.</p><p class="context-note"><span id="drag-history-note"></span></p></div></div><div class="panel"><h2>Global Constants</h2><p>Simulation rate: <span data-value="rate"></span> ticks/s · Gravity: <span data-value="gravity"></span> m/s²</p><p class="context-note">Gravity is equal for all weapons. The fixed <span data-value="rate"></span> Hz client-side rate is a modeling assumption, independent of server tick rate and frame rate.</p><div class="actions"><button id="raw">Export app data (JSON)</button></div></div><div class="panel"><h2>Balance History</h2><div class="timeline" id="balance-history"></div></div></section>
+<section id="records" hidden><div class="panel"><h2>World Record History</h2><div class="metrics"><div class="metric"><small id="true-record-label">True Distance</small><strong id="true-record" class="record-distance-value"></strong><small id="true-clarification" class="record-clarification" hidden></small><small id="true-holder"></small></div><div class="metric"><small>Displayed Distance</small><strong id="display-record" class="record-distance-value"></strong><small id="display-holder"></small></div></div><div class="charthead"><h3>Record Progression</h3><label><span class="hidden">Date range</span><select id="recordwindow"></select></label></div><div class="chart-wrap recordchart"><canvas id="recordplot" tabindex="0" aria-label="Record history. Drag or use arrow keys to select an archived record."></canvas></div><div id="recordlegend" class="record-legend" aria-label="Competitor colors"></div><div id="recordread" class="inspect"></div><div class="scrub"><button id="recordprev" aria-label="Previous record">−</button><input id="recordscrub" type="range" min="0" max="21" value="21" aria-label="Record index"><button id="recordnext" aria-label="Next record">+</button></div><small>Unverified distances are plotted at their theoretical maximum. All dates and times are Eastern Time (ET); some times are estimated. Drag to select the nearest record, or use the slider for tightly clustered milestones.</small><div class="scroll" style="margin-top:12px"><table><thead><tr><th>Player</th><th>True Distance (m)</th><th>Displayed Distance (m)</th><th>Date / Time (ET)</th><th>Source</th><th>Notes</th></tr></thead><tbody id="recordsbody"></tbody></table></div></div><div class="panel"><h2>Record Criteria & Verification</h2><p>Video evidence is required. True distances (net of shooter movement after the shot) are recorded when possible. Dates use video upload date and time unless more accurate timing is known; when only the date is known, noon ET is used unless a relative shot order is known. Data and verification were compiled in collaboration with BigE1293.</p><p><b>True Distance</b> is the distance from the shooter at the time of firing to the target at impact. <b>Displayed Distance</b> is the distance the game reports at impact; shooter movement during projectile flight can increase or decrease that value. The chart tracks true-distance records. For a distance range, the large value is the theoretical maximum and the interval is shown underneath. The ≤ symbol denotes a theoretical upper bound when true distance cannot be verified. Displayed distance alone does not establish true distance. The true-distance record excludes unverified estimates.</p><p><span id="historical-range-note"></span></p></div></section>
+<section id="docs" hidden><div class="panel"><h2>Simulation Methodology</h2><p>The model simulates Battlefield 6 projectile flight using discrete quadratic drag. It is not a real-world ballistic calculator.</p><div class="eq"><span>Time step</span><code>Δt = 1 / <span data-value="rate"></span> s</code><span>Initial acceleration</span><code>a₀ = αv₀²</code><span>Velocity update</span><code>vₙ₊₁ = vₙ + aₙΔt</code><span>Acceleration update</span><code>aₙ₊₁ = αvₙ²</code><span>Distance update</span><code>xₙ₊₁ = xₙ + vₙΔt</code><span>Vertical drop</span><code>yₙ = ½gtₙ²</code></div><p class="context-note">α is the signed drag coefficient; g = <span data-value="gravity"></span> m/s². Distance traveled per tick is vₙΔt. Drag acceleration for the next tick is calculated from the velocity at the start of the current tick. This update order is retained because it better matches observed in-game results.</p><h3>Simulation Rate</h3><p>The calculator uses a fixed <span data-value="rate"></span> Hz simulation (<span data-value="rate"></span> updates per second), independent of the device’s frame rate. The actual game simulation rate and engine integration order are not independently verified. A lower simulation rate would produce coarser numerical results.</p><h3>Drag and Gravity</h3><p>Standard rounds generally use <span data-value="standard"></span> drag, while match-grade rounds use <span data-value="match"></span>. Weapon-specific ammunition may differ. Gravity is <span data-value="gravity"></span> m/s² across rifles.</p><h3>Range and Lifetime</h3><p>Distances are resolved to the first tick at or beyond the requested range, without interpolation. Maximum range is the distance traveled at projectile expiration, when the bullet stops doing damage. Results beyond expiration are flagged; extrapolation is limited to <span data-value="simulationSeconds"></span> seconds.</p><h3>Historical Versions</h3><p>The advanced calculator option reverses velocity and drag changes using the balance history. Dates refer to live updates, not publication dates of patch notes. Versions marked “Before” use the preceding day’s settings. The undocumented L115A3 velocity buff is attributed to July 21, 2026; its exact effective date is not independently confirmed. Historical weapon availability is limited to dates supported by the database; current attachment modifiers, weapon-specific ammunition and projectile lifetimes are used where historical values are unavailable. The SV-98M launch value is based on its known pre-June velocity. All versions use the same simulation method. Historical world-record bounds are preserved separately.</p><h3>Precision</h3><p>Calculations use full-precision muzzle velocities and constants, not rounded in-game display values. Confirmed constants do not by themselves establish exact engine-level accuracy.</p></div>
+</section><footer>Virtual Projectile · Unofficial Battlefield 6 ballistic calculator · Version 4.0</footer></main><dialog id="record-note-dialog" aria-labelledby="record-note-title"><div class="note-dialog-head"><h3 id="record-note-title">Record notes</h3><form method="dialog"><button aria-label="Close notes">Close</button></form></div><p id="record-note-content"></p></dialog>
+<script id="embedded" type="application/json">
+{
+  "weapons": [
+    {
+      "name": "M2010 ESR",
+      "base": 760,
+      "ammo": [
+        {
+          "name": "Standard"
+        },
+        {
+          "name": "Match Grade"
+        }
+      ],
+      "barrels": [
+        {
+          "name": "24\" Full",
+          "type": "Standard"
+        },
+        {
+          "name": "24\" Fluted",
+          "type": "Standard"
+        },
+        {
+          "name": "26\" Carbon",
+          "type": "Extended"
+        }
+      ],
+      "color": "#0059DE",
+      "defaultBarrel": "24\" Full",
+      "defaultAmmo": "Standard",
+      "releaseDate": "2025-10-10",
+      "releaseSource": "https://www.ea.com/games/battlefield/battlefield-6/news/get-ready-for-battlefield-6"
+    },
+    {
+      "name": "SV-98M",
+      "base": 680,
+      "ammo": [
+        {
+          "name": "Standard"
+        },
+        {
+          "name": "Match Grade"
+        }
+      ],
+      "barrels": [
+        {
+          "name": "650mm Factory",
+          "type": "Standard"
+        },
+        {
+          "name": "730mm 3LR",
+          "type": "Extended"
+        },
+        {
+          "name": "514mm Carbine",
+          "type": "Short"
+        }
+      ],
+      "color": "#D95A00",
+      "defaultBarrel": "650mm Factory",
+      "defaultAmmo": "Standard",
+      "releaseDate": "2025-10-10",
+      "releaseSource": "https://www.ea.com/games/battlefield/battlefield-6/news/get-ready-for-battlefield-6"
+    },
+    {
+      "name": "PSR",
+      "base": 680,
+      "ammo": [
+        {
+          "name": "Standard"
+        },
+        {
+          "name": "Match Grade"
+        }
+      ],
+      "barrels": [
+        {
+          "name": "26\" Factory",
+          "type": "Standard"
+        },
+        {
+          "name": "27\" Mk22",
+          "type": "Extended"
+        }
+      ],
+      "color": "#7923C7",
+      "defaultBarrel": "26\" Factory",
+      "defaultAmmo": "Standard",
+      "releaseDate": "2025-10-10",
+      "releaseSource": "https://www.ea.com/games/battlefield/battlefield-6/news/get-ready-for-battlefield-6"
+    },
+    {
+      "name": "Mini Scout",
+      "base": 760,
+      "ammo": [
+        {
+          "name": "Standard"
+        }
+      ],
+      "barrels": [
+        {
+          "name": "16\" Factory",
+          "type": "Standard"
+        },
+        {
+          "name": "16\" Pencil",
+          "type": "Standard"
+        },
+        {
+          "name": "18\" Extended",
+          "type": "Extended"
+        },
+        {
+          "name": "12\" SBR",
+          "type": "Short"
+        }
+      ],
+      "color": "#008A35",
+      "defaultBarrel": "16\" Factory",
+      "defaultAmmo": "Standard",
+      "releaseDate": "2025-10-28",
+      "releaseSource": "https://www.ea.com/games/battlefield/battlefield-6/news/season-1-full-roadmap"
+    },
+    {
+      "name": "L115A3",
+      "base": 742,
+      "ammo": [
+        {
+          "name": "Standard"
+        },
+        {
+          "name": "Match Grade"
+        }
+      ],
+      "barrels": [
+        {
+          "name": "27\" Full",
+          "type": "Standard"
+        },
+        {
+          "name": "27\" Factory",
+          "type": "Standard"
+        },
+        {
+          "name": "32\" Custom (L115)",
+          "type": "Extended"
+        },
+        {
+          "name": "20\" Custom Covert",
+          "type": "Short"
+        }
+      ],
+      "color": "#D60070",
+      "defaultBarrel": "27\" Full",
+      "defaultAmmo": "Standard",
+      "releaseDate": "2026-05-12",
+      "releaseSource": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-redsec-season-3-battle-pass-everything-you-need-to-know"
+    },
+    {
+      "name": "VSSM",
+      "base": 321,
+      "ammo": [
+        {
+          "name": "Standard",
+          "life": 7
+        },
+        {
+          "name": "Match Grade"
+        },
+        {
+          "name": "Tungsten Match"
+        }
+      ],
+      "barrels": [
+        {
+          "name": "200mm Factory",
+          "type": "Standard"
+        },
+        {
+          "name": "200mm ASM",
+          "type": "Standard"
+        }
+      ],
+      "color": "#B88A00",
+      "defaultBarrel": "200mm Factory",
+      "defaultAmmo": "Standard",
+      "ammoNotes": [
+        "VSSM standard ammunition has a 7-second projectile lifetime; Match Grade and Tungsten Match have a 6-second lifetime."
+      ],
+      "releaseDate": "2026-07-21",
+      "releaseSource": "https://www.ea.com/games/battlefield/battlefield-6/news/season-4-roadmap-everything-you-need-to-know"
+    },
+    {
+      "name": "Interdictor",
+      "base": 732.7392,
+      "ammo": [
+        {
+          "name": "Standard"
+        },
+        {
+          "name": "Match Grade"
+        }
+      ],
+      "barrels": [
+        {
+          "name": "29\" Factory",
+          "type": "Standard"
+        },
+        {
+          "name": "29\" Full",
+          "type": "Standard"
+        },
+        {
+          "name": "32\" Custom (HTI)",
+          "type": "Extended"
+        }
+      ],
+      "color": "#00899C",
+      "defaultBarrel": "29\" Factory",
+      "defaultAmmo": "Standard",
+      "notes": [
+        "Base velocity is 732.7392 m/s; displayed as 732 m/s in-game."
+      ],
+      "releaseDate": "2026-08-18",
+      "releaseSource": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-4-2-0"
+    },
+    {
+      "name": "ELR-40",
+      "base": 788.793,
+      "ammo": [
+        {
+          "name": "Standard",
+          "profile": "elrStandard",
+          "note": "Default FMJ uses the pre-November 10 match-grade drag coefficient.",
+          "detail": "Unique standard drag coefficient."
+        },
+        {
+          "name": "9.52x70mm Custom",
+          "detail": "Unique custom ammunition drag coefficient."
+        }
+      ],
+      "barrels": [
+        {
+          "name": "29\" Factory (ELR-40)",
+          "type": "Standard"
+        },
+        {
+          "name": "29\" Full (ELR-40)",
+          "type": "Standard"
+        },
+        {
+          "name": "32\" Custom (ELR-40)",
+          "type": "Extended"
+        }
+      ],
+      "color": "#DA2525",
+      "defaultBarrel": "29\" Factory (ELR-40)",
+      "defaultAmmo": "Standard",
+      "releaseDate": "2026-10-13",
+      "releaseSource": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-2-1-1-0"
+    }
+  ],
+  "rate": 120,
+  "gravity": -9.80665,
+  "records": [
+    {
+      "name": "QuestFPS",
+      "distance": 808,
+      "date": "2025-08-10",
+      "url": "https://www.youtube.com/shorts/XVuQu5y5Kc0",
+      "notes": "Shot hit during the Beta.",
+      "serial": 45879.5,
+      "comments": [
+        "Exact upload time not known"
+      ],
+      "time": "12:00 PM"
+    },
+    {
+      "name": "Virtual Projectile",
+      "distance": 886,
+      "date": "2025-10-11",
+      "url": "https://www.youtube.com/watch?v=6CVeLeuJ8X0",
+      "notes": null,
+      "serial": 45941.98472222222,
+      "comments": [],
+      "time": "11:38 PM"
+    },
+    {
+      "name": "Bubbasquito",
+      "distance": 917,
+      "date": "2025-10-12",
+      "url": "https://www.tiktok.com/t/ZP8DHCJ3y/",
+      "notes": null,
+      "serial": 45942.5,
+      "comments": [
+        "Exact upload time not known"
+      ],
+      "time": "12:00 PM"
+    },
+    {
+      "name": "Ronin",
+      "distance": 947,
+      "date": "2025-10-13",
+      "url": "https://www.youtube.com/watch?v=44q_TAlTaKE",
+      "notes": null,
+      "serial": 45943.57083333333,
+      "comments": [],
+      "time": "1:42 PM"
+    },
+    {
+      "name": "NENAHLO",
+      "distance": 1052,
+      "date": "2025-10-13",
+      "url": "https://www.reddit.com/r/Battlefield/comments/1o5whwo/battlefield_6_longest_sniper_shot_1052_meters_bf6/",
+      "notes": "Original YT video and channel have been deleted",
+      "serial": 45943.75,
+      "comments": [
+        "Exact time not known. Upload was between 13:42 and 23:37"
+      ],
+      "time": "6:00 PM"
+    },
+    {
+      "name": "1v1 Me Bro",
+      "distance": 1109,
+      "date": "2025-10-13",
+      "url": "https://www.youtube.com/watch?v=0_tLw816kYc",
+      "notes": null,
+      "serial": 45943.98402777778,
+      "comments": [],
+      "time": "11:37 PM"
+    },
+    {
+      "name": "雨宫笙",
+      "distance": 1227,
+      "date": "2025-10-14",
+      "url": "https://www.youtube.com/watch?v=accl8ncNegQ",
+      "notes": null,
+      "serial": 45944.3125,
+      "comments": [],
+      "time": "7:30 AM"
+    },
+    {
+      "name": "Zilberr",
+      "distance": 1329,
+      "date": "2025-10-14",
+      "url": "https://www.youtube.com/watch?v=L-7aiou_uGo",
+      "notes": null,
+      "serial": 45944.410416666666,
+      "comments": [],
+      "time": "9:51 AM"
+    },
+    {
+      "name": "雨宫笙",
+      "distance": 1338,
+      "date": "2025-10-14",
+      "url": "https://www.youtube.com/watch?v=DP8jyyxBDxs",
+      "notes": null,
+      "serial": 45944.97986111111,
+      "comments": [],
+      "time": "11:31 PM"
+    },
+    {
+      "name": "BigE1293",
+      "distance": 1341,
+      "date": "2025-10-14",
+      "url": "https://www.youtube.com/shorts/qv_uc_-XQ3M",
+      "notes": null,
+      "serial": 45944.998611111114,
+      "comments": [],
+      "time": "11:58 PM"
+    },
+    {
+      "name": "雨宫笙",
+      "distance": 1342,
+      "date": "2025-10-15",
+      "url": "https://www.youtube.com/watch?v=_q1Eqmoqx3g",
+      "notes": null,
+      "serial": 45945.54027777778,
+      "comments": [],
+      "time": "12:58 PM"
+    },
+    {
+      "name": "YellowFlashofKonoha",
+      "distance": 1358,
+      "date": "2025-10-17",
+      "url": "https://www.youtube.com/watch?v=ZJIgrPR_n3k",
+      "notes": null,
+      "serial": 45947.677777777775,
+      "comments": [],
+      "time": "4:16 PM"
+    },
+    {
+      "name": "BigE1293",
+      "distance": 1390,
+      "date": "2025-10-20",
+      "url": "https://www.youtube.com/watch?v=dSkCd6aeOUg",
+      "notes": null,
+      "serial": 45950.459027777775,
+      "comments": [],
+      "time": "11:01 AM"
+    },
+    {
+      "name": "ThenGoogleIt",
+      "distance": 1660,
+      "date": "2025-10-22",
+      "url": "https://www.youtube.com/shorts/CxgYAiHhAzI",
+      "notes": null,
+      "serial": 45952.15277777778,
+      "comments": [],
+      "time": "3:40 AM"
+    },
+    {
+      "name": "SynfullBF",
+      "distance": 1788,
+      "date": "2025-10-25",
+      "url": "https://www.youtube.com/shorts/sKRB23z6e38",
+      "notes": null,
+      "serial": 45955.77916666667,
+      "comments": [],
+      "time": "6:42 PM"
+    },
+    {
+      "name": "SynfullBF",
+      "distance": 1800,
+      "date": "2025-10-26",
+      "url": "https://www.tiktok.com/@syn.bf/video/7565571865557683478",
+      "notes": null,
+      "serial": 45956.52916666667,
+      "comments": [],
+      "time": "12:42 PM"
+    },
+    {
+      "name": "Virtual Projectile",
+      "distance": 1822,
+      "date": "2025-10-26",
+      "url": "https://www.youtube.com/watch?v=QKCR0-jfwIg",
+      "notes": null,
+      "serial": 45956.941666666666,
+      "comments": [],
+      "time": "10:36 PM"
+    },
+    {
+      "name": "BigE1293",
+      "distance": 1881,
+      "date": "2025-10-27",
+      "url": "https://www.youtube.com/shorts/ORJsYkyIj04",
+      "notes": null,
+      "serial": 45957.91458333333,
+      "comments": [],
+      "time": "9:57 PM"
+    },
+    {
+      "name": "BucGoat",
+      "distance": 1895,
+      "date": "2025-10-27",
+      "url": "https://www.youtube.com/shorts/gxjalHwWpD4",
+      "notes": null,
+      "serial": 45957.958333333336,
+      "comments": [
+        "Exact time not known. \"Just before midnight\""
+      ],
+      "time": "11:00 PM"
+    },
+    {
+      "name": "BigE1293",
+      "distance": 1915,
+      "date": "2025-10-29",
+      "url": null,
+      "notes": null,
+      "serial": 45959.009722222225,
+      "comments": [],
+      "time": "12:14 AM",
+      "displayedDistance": 1915
+    },
+    {
+      "name": "BigE1293",
+      "distance": 1934,
+      "date": "2025-10-29",
+      "url": null,
+      "notes": null,
+      "serial": 45959.72777777778,
+      "comments": [],
+      "time": "5:28 PM",
+      "displayedDistance": 1934
+    },
+    {
+      "name": "BigE1293",
+      "distance": null,
+      "date": "2025-10-29",
+      "url": "https://www.youtube.com/shorts/P0UpCwAoH48",
+      "notes": "BigE moved backward while the bullet was in flight. His displayed distance was 1,944 m. His true distance is unknown; 1,934.94 m is the theoretical maximum.",
+      "serial": 45959.94652777778,
+      "comments": [
+        "BigE later recorded displayed distances of 2,026 m and 2,045 m on November 9, 2025. Their true distances are unknown; he holds the displayed-distance record."
+      ],
+      "upperBound": 1934.94,
+      "displayedDistance": 1944,
+      "time": "10:43 PM"
+    },
+    {
+      "name": "Virtual Projectile",
+      "distance": null,
+      "date": "2025-10-29",
+      "url": "https://youtu.be/d39o8CQdW3k",
+      "notes": "Shot was intentionally taken at the range limit, with a flight time of about 6 seconds (within one simulation tick of maximum range). The distance was also verified using the Little Bird rangefinder.",
+      "serial": 45959.978472222225,
+      "comments": [],
+      "lowerBound": 1934,
+      "upperBound": 1934.94,
+      "displayedDistance": 1927,
+      "time": "11:29 PM"
+    }
+  ],
+  "schemaVersion": 2,
+  "recordViewOptions": {
+    "hiddenMonths": [
+      "2025-08"
+    ],
+    "zoomWindows": [
+      {
+        "id": "late-october-2025",
+        "label": "Late October 2025",
+        "start": "2025-10-25",
+        "end": "2025-10-31",
+        "axis": [
+          1750,
+          2000,
+          50
+        ]
+      }
+    ]
+  },
+  "defaults": {
+    "range": 100,
+    "chart": "x",
+    "distanceStep": 50,
+    "projectileLifetime": 6,
+    "minimumSimulationSeconds": 7
+  },
+  "dragProfiles": {
+    "standard": -0.0035,
+    "match": -0.0025,
+    "elrStandard": -0.002,
+    "elrCustom": -0.004
+  },
+  "barrelTypes": {
+    "Standard": {
+      "factor": 1
+    },
+    "Extended": {
+      "factor": 1.25,
+      "icon": "long"
+    },
+    "Short": {
+      "factor": 0.8,
+      "icon": "short"
+    }
+  },
+  "ammoTypes": {
+    "Standard": {
+      "profile": "standard"
+    },
+    "Match Grade": {
+      "profile": "match",
+      "icon": "match"
+    },
+    "Tungsten Match": {
+      "profile": "match",
+      "icon": "tungsten",
+      "note": "Tungsten Match ammunition (Range Pen.)."
+    },
+    "9.52x70mm Custom": {
+      "profile": "elrCustom",
+      "icon": "custom",
+      "note": "Acquired via the ELR-40 single-shot conversion."
+    }
+  },
+  "competitors": {
+    "QuestFPS": {
+      "color": "#FFFFFF"
+    },
+    "Virtual Projectile": {
+      "color": "#FF1493"
+    },
+    "Bubbasquito": {
+      "color": "#00A5B6"
+    },
+    "Ronin": {
+      "color": "#008A34"
+    },
+    "NENAHLO": {
+      "color": "#A34712"
+    },
+    "1v1 Me Bro": {
+      "color": "#33209B"
+    },
+    "雨宫笙": {
+      "color": "#E00020"
+    },
+    "Zilberr": {
+      "color": "#000000"
+    },
+    "BigE1293": {
+      "color": "#E4BD00"
+    },
+    "YellowFlashofKonoha": {
+      "color": "#F07800"
+    },
+    "ThenGoogleIt": {
+      "color": "#0059DF"
+    },
+    "SynfullBF": {
+      "color": "#8B22BF"
+    },
+    "BucGoat": {
+      "color": "#79B900"
+    }
+  },
+  "displayedRecords": [
+    {
+      "name": "BigE1293",
+      "distance": 2045,
+      "date": "2025-11-09"
+    }
+  ],
+  "chartScales": {
+    "x": [
+      0,
+      1500,
+      250
+    ],
+    "drop": [
+      -250,
+      0,
+      50
+    ],
+    "v": [
+      0,
+      1000,
+      250
+    ],
+    "t": [
+      0,
+      8,
+      2
+    ],
+    "a": [
+      -4000,
+      0,
+      1000
+    ],
+    "distanceAxis": [
+      0,
+      1500,
+      250
+    ],
+    "timeAxis": [
+      0,
+      8,
+      1
+    ],
+    "recordAxis": [
+      600,
+      2000,
+      350
+    ]
+  },
+  "balanceHistory": [
+    {
+      "date": "October 10, 2025",
+      "title": "Launch",
+      "paragraphs": [
+        "Original sniper lineup: M2010 ESR, SV-98M and PSR."
+      ],
+      "launchVelocities": [
+        {
+          "weapon": "M2010 ESR",
+          "velocity": 900
+        },
+        {
+          "weapon": "SV-98M",
+          "velocity": 720,
+          "qualifier": "pre-June"
+        },
+        {
+          "weapon": "PSR",
+          "velocity": 750
+        }
+      ],
+      "initialDrag": {
+        "standard": -0.0025,
+        "match": -0.001
+      },
+      "effectiveDate": "2025-10-10",
+      "source": {
+        "url": "https://www.ea.com/news/battlefield-6-launches-today",
+        "label": "EA launch announcement"
+      }
+    },
+    {
+      "date": "October 13, 2025",
+      "title": "M2010 ESR and PSR Muzzle Velocity Nerfs",
+      "paragraphs": [],
+      "source": {
+        "url": "https://mp1st.com/title-updates-and-patches/battlefield-6-update-october-13-increases-rush-tickets-nerfs-shotguns",
+        "label": "October 13 live backend update (reported by MP1st)"
+      },
+      "velocityChanges": [
+        {
+          "weapon": "M2010 ESR",
+          "before": 900,
+          "after": 800
+        },
+        {
+          "weapon": "PSR",
+          "before": 750,
+          "after": 720
+        }
+      ],
+      "effectiveDate": "2025-10-13"
+    },
+    {
+      "date": "February 17, 2026",
+      "title": "Mini Scout Muzzle Velocity Nerf",
+      "paragraphs": [],
+      "source": {
+        "url": "https://www.ea.com/games/battlefield/redsec/news/battlefield-6-game-update-1-2-1-0",
+        "label": "EA Update 1.2.1.0"
+      },
+      "velocityChanges": [
+        {
+          "weapon": "Mini Scout",
+          "before": 880,
+          "after": 800
+        }
+      ],
+      "effectiveDate": "2026-02-17"
+    },
+    {
+      "date": "June 30, 2026",
+      "title": "Sniper Velocity and Drag Nerfs",
+      "paragraphs": [
+        "Base muzzle velocities were reduced for all five sniper rifles then available."
+      ],
+      "source": {
+        "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-3-3-0",
+        "label": "EA Update 1.3.3.0"
+      },
+      "velocityChanges": [
+        {
+          "weapon": "M2010 ESR",
+          "before": 800,
+          "after": 760
+        },
+        {
+          "weapon": "SV-98M",
+          "before": 720,
+          "after": 680
+        },
+        {
+          "weapon": "PSR",
+          "before": 720,
+          "after": 680
+        },
+        {
+          "weapon": "Mini Scout",
+          "before": 800,
+          "after": 760
+        },
+        {
+          "weapon": "L115A3",
+          "before": 703,
+          "after": 664
+        }
+      ],
+      "velocityTable": true,
+      "dragChanges": [
+        {
+          "profile": "standard",
+          "before": -0.0025,
+          "after": -0.0035
+        },
+        {
+          "profile": "match",
+          "before": -0.001,
+          "after": -0.002
+        }
+      ],
+      "effectiveDate": "2026-06-30"
+    },
+    {
+      "date": "July 21, 2026",
+      "title": "L115A3 Muzzle Velocity Buff and VSSM Release",
+      "paragraphs": [],
+      "velocityChanges": [
+        {
+          "weapon": "L115A3",
+          "before": 664,
+          "after": 742,
+          "note": "Undocumented change attributed to the July 21 update; exact deployment date not independently confirmed."
+        }
+      ],
+      "displayChanges": [
+        {
+          "weapon": "VSSM",
+          "displayed": 303,
+          "note": "VSSM released with an incorrectly displayed 303 m/s velocity."
+        }
+      ],
+      "effectiveDate": "2026-07-21",
+      "source": {
+        "url": "https://www.ea.com/games/battlefield/redsec/news/battlefield-6-game-update-1-4-1-0",
+        "label": "EA Update 1.4.1.0 (July 21 deployment)"
+      }
+    },
+    {
+      "date": "September 15, 2026",
+      "title": "VSSM Display Correction",
+      "paragraphs": [],
+      "displayChanges": [
+        {
+          "weapon": "VSSM",
+          "displayed": 321,
+          "note": "Displayed muzzle velocity corrected to 321 m/s."
+        }
+      ],
+      "effectiveDate": "2026-09-15",
+      "source": {
+        "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-4-3-0",
+        "label": "EA Update 1.4.3.0 (September 15 deployment)"
+      }
+    },
+    {
+      "date": "November 10, 2026",
+      "title": "Match Grade Drag Increase",
+      "paragraphs": [
+        "The announced values contained an extra zero."
+      ],
+      "dragChanges": [
+        {
+          "profile": "match",
+          "before": -0.002,
+          "after": -0.0025
+        }
+      ],
+      "effectiveDate": "2026-11-10",
+      "source": {
+        "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-2-1-2-0",
+        "label": "EA Update 2.1.2.0 (November 10 deployment)"
+      }
+    }
+  ],
+  "iconOrder": [
+    "long",
+    "short",
+    "match",
+    "tungsten",
+    "custom"
+  ],
+  "historicalRangeNote": "The June 30, 2026 physics patch made the historical ~1,935 m theoretical maximum unattainable. The October 2025 record bounds retain their original model estimate. The original model estimated the historical theoretical maximum at ~1,246 m on June 30 (M2010 ESR, 26” Carbon barrel, Match Grade) and ~1,261.8 m on October 13 (ELR-40, 32” Custom barrel, Standard ammunition).",
+  "historicalVersions": [
+    {
+      "id": "current",
+      "label": "Current"
+    },
+    {
+      "id": "nov10",
+      "asOf": "2026-11-10",
+      "label": "Nov 10, 2026 - Match Grade Drag Increase"
+    },
+    {
+      "id": "oct13s5",
+      "asOf": "2026-10-13",
+      "label": "Oct 13, 2026 - ELR-40 Release"
+    },
+    {
+      "id": "aug18",
+      "asOf": "2026-08-18",
+      "label": "Aug 18, 2026 - Interdictor Release"
+    },
+    {
+      "id": "jul21",
+      "asOf": "2026-07-21",
+      "label": "Jul 21, 2026 - L115A3 Buff and VSSM Release"
+    },
+    {
+      "id": "jun30",
+      "asOf": "2026-06-30",
+      "label": "Jun 30, 2026 - Sniper Velocity and Drag Nerfs"
+    },
+    {
+      "id": "may12",
+      "asOf": "2026-05-12",
+      "label": "May 12, 2026 - L115A3 Release"
+    },
+    {
+      "id": "feb17",
+      "asOf": "2026-02-17",
+      "label": "Feb 17, 2026 - Mini Scout Muzzle Velocity Nerf"
+    },
+    {
+      "id": "oct28",
+      "asOf": "2025-10-28",
+      "label": "Oct 28, 2025 - Mini Scout Release"
+    },
+    {
+      "id": "oct13",
+      "asOf": "2025-10-13",
+      "label": "Oct 13, 2025 - M2010 ESR and PSR Muzzle Velocity Nerfs"
+    },
+    {
+      "id": "launch",
+      "asOf": "2025-10-10",
+      "label": "Oct 10, 2025 - Launch"
+    }
+  ],
+  "customWeapon": {
+    "name": "Custom Weapon",
+    "color": "#000000",
+    "velocity": 760,
+    "drag": -0.0035,
+    "life": 6,
+    "maxLife": 60,
+    "maxVelocity": 10000
+  }
+}
+</script>
+<script>
+'use strict';
+const CONFIG=JSON.parse(document.getElementById('embedded').textContent), $=id=>document.getElementById(id), fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'N/A';
+function normalizeWeapons(weapons,dragProfiles){return weapons.map(w=>({...w,barrels:w.barrels.map(b=>{const type=CONFIG.barrelTypes[b.type]||{},factor=b.factor??type.factor??1;return {...type,...b,factor,v:Number((w.base*factor).toPrecision(15))}}),ammo:w.ammo.map(a=>{const type=CONFIG.ammoTypes[a.name]||{},profile=a.profile??type.profile;return {...type,...a,profile,drag:a.drag??dragProfiles[profile],life:a.life??w.life??CONFIG.defaults.projectileLifetime}})}))}
+const D={...CONFIG,weapons:normalizeWeapons(CONFIG.weapons,CONFIG.dragProfiles),records:[...CONFIG.records].sort((a,b)=>a.serial-b.serial)};
+const versions=CONFIG.historicalVersions;
+let activeVersion=versions[0], activeWeapons=D.weapons;
+function versionWeapons(version){if(!version.asOf)return D.weapons;const base=Object.fromEntries(CONFIG.weapons.map(w=>[w.name,w.base])),drag={...CONFIG.dragProfiles};for(const patch of [...CONFIG.balanceHistory].sort((a,b)=>b.effectiveDate.localeCompare(a.effectiveDate))){if(patch.effectiveDate<=version.asOf)continue;for(const ch of patch.velocityChanges||[])base[ch.weapon]=ch.before;for(const ch of patch.dragChanges||[])drag[ch.profile]=ch.before;}return normalizeWeapons(CONFIG.weapons.filter(w=>w.releaseDate&&w.releaseDate<=version.asOf).map(w=>({...w,base:base[w.name]})),drag)}
+function changeVersion(){const previous=state;activeVersion=versions.find(v=>v.id===$('gameversion').value)||versions[0];activeWeapons=versionWeapons(activeVersion);sharedScales=activeVersion.asOf?buildScales(activeWeapons):currentScales;const historical=!!activeVersion.asOf;$('version-summary').textContent=historical?'Advanced · Historical':'Advanced';$('version-summary').classList.toggle('historical-active',historical);$('version-active-note').hidden=!historical;$('version-active-note').textContent=historical?activeVersion.label+' · Historical settings':'';$('version-note').textContent=historical?'Uses documented velocity and drag changes. Only weapons known to be available by this date are shown; current attachments, weapon-specific ammo and lifetimes are assumed. SV-98M launch velocity is based on its known pre-June value.':'Current weapon data. Historical settings affect the calculator only; the database and record history remain unchanged.';options($('weapon'),activeWeapons);const index=activeWeapons.findIndex(w=>w.name===previous?.w.name);$('weapon').value=Math.max(0,index);weaponChange(index>=0?previous:null);}
+
+const fallbackColor=name=>`hsl(${[...name].reduce((n,c)=>(n*31+c.codePointAt(0))%360,0)},75%,38%)`;
+const weaponColors=Object.fromEntries([...D.weapons,D.customWeapon].map(w=>[w.name,w.color||fallbackColor(w.name)]));
+const competitorColors=Object.fromEntries([...new Set([...D.records,...D.displayedRecords].map(r=>r.name))].map(name=>[name,D.competitors[name]?.color||fallbackColor(name)]));
+const simulationSeconds=Math.max(D.defaults.minimumSimulationSeconds,...D.weapons.flatMap(w=>w.ammo.map(a=>a.life)));
+function withUnit(n,d,unit){return Number.isFinite(n)?`${fmt(n,d)} ${unit}`:'N/A'}
+function meters(n){return `${n.toLocaleString('en-US',{maximumFractionDigits:10})} ${n===1?'meter':'meters'}`}
+function metersShort(n,d=2){return `${Number(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d})} m`}
+function dot(color,kind='record'){return `<span class="${kind}-dot" style="--dot:${color}" aria-hidden="true"></span>`}
+function simulate(v,drag,duration=simulationSeconds){const dt=1/D.rate;let a=drag*v*v,x=0;const rows=[];for(let i=0;i<=Math.round(duration*D.rate);i++){let t=i*dt;rows.push({i,t,v,a,x,drop:0.5*D.gravity*t*t});let nextV=v+a*dt,nextA=drag*v*v;x+=v*dt;v=nextV;a=nextA}return rows}
+function lookup(rows,d){if(!Number.isFinite(d)||d<0)return null;let l=0,r=rows.length-1;if(d>rows[r].x)return null;while(l<r){let m=(l+r)>>1;if(rows[m].x<d)l=m+1;else r=m}return rows[l]}
+function options(el,arr){el.replaceChildren(...arr.map((x,i)=>new Option(x.name,i)))}
+function weaponChange(previous=null){let w=activeWeapons[+$('weapon').value];options($('barrel'),w.barrels);options($('ammo'),w.ammo);let bi=w.barrels.findIndex(b=>b.name===previous?.b?.name),ai=w.ammo.findIndex(a=>a.name===previous?.a?.name);$('barrel').value=bi>=0?bi:Math.max(0,w.barrels.findIndex(b=>b.name===w.defaultBarrel));$('ammo').value=ai>=0?ai:Math.max(0,w.ammo.findIndex(a=>a.name===w.defaultAmmo));update()}
+function val(id){let x=$(id).value;return x.trim()===''?NaN:Number(x)}
+let state;
+function customMode(){return $('custommode').checked}
+function resetCustom(){const c=D.customWeapon;$('custom-v').value=c.velocity;$('custom-drag').value=c.drag;$('custom-life').value=c.life;}
+function toggleCustom(){const custom=customMode();$('standard-build').hidden=custom;$('custom-build').hidden=!custom;$('gameversion').disabled=custom;$('version-summary').textContent=custom?'Advanced · Custom':activeVersion.asOf?'Advanced · Historical':'Advanced';$('version-summary').classList.toggle('historical-active',custom||!!activeVersion.asOf);$('version-active-note').hidden=!custom&&!activeVersion.asOf;$('version-active-note').textContent=custom?'Custom Weapon · Independent of game version':activeVersion.asOf?activeVersion.label+' · Historical settings':'';if(!custom)sharedScales=activeVersion.asOf?buildScales(activeWeapons):currentScales;update()}
+function customError(message){$('custom-error').textContent=message?message+' Previous valid results are dimmed.':'';$('calc').classList.toggle('custom-invalid',!!message);}
+function customScale(spec,lo,hi){let [min,max,step]=expandedScale(spec,lo,hi);if((max-min)/step>12){let raw=(max-min)/8,power=10**Math.floor(Math.log10(raw));step=([1,2,5,10].find(n=>n*power>=raw)||10)*power;min=Math.floor(min/step)*step;max=Math.ceil(max/step)*step;}return [min,max,step]}
+function customScales(rows){const result={...currentScales};for(const k of ['x','v','drop','t','a']){let lo=0,hi=0;for(const r of rows){lo=Math.min(lo,r[k]);hi=Math.max(hi,r[k])}result[k]=customScale(D.chartScales[k],lo,hi)}result.distanceAxis=customScale(D.chartScales.distanceAxis,0,rows.at(-1).x);result.timeAxis=customScale(D.chartScales.timeAxis,0,rows.at(-1).t);return result}
+function update(){selectedTick=null;let w,b,a,rows,duration=simulationSeconds;if(customMode()){const v=val('custom-v'),drag=val('custom-drag'),life=val('custom-life'),c=D.customWeapon;if(!Number.isFinite(v)||v<=0||v>c.maxVelocity||!Number.isFinite(drag)||drag>0||!Number.isFinite(life)||life<1/D.rate||life>c.maxLife){customError('Enter valid custom parameters within the limits shown.');return}w={name:c.name,base:v};b={v,factor:1,type:'Custom',name:'Custom'};a={drag,life,name:'Custom'};duration=Math.max(simulationSeconds,life);rows=simulate(v,drag,duration);if(rows.some(r=>!Number.isFinite(r.v)||r.v<0||!Number.isFinite(r.x)||!Number.isFinite(r.a))){customError('These parameters are unstable at the simulation tick rate. Reduce the drag magnitude or initial velocity.');return}sharedScales=customScales(rows.slice(0,Math.round(life*D.rate)+1));}else{w=activeWeapons[+$('weapon').value];b=w.barrels[+$('barrel').value];a=w.ammo[+$('ammo').value];rows=simulate(b.v,a.drag)}customError('');const end=rows[Math.round(a.life*D.rate)],range=val('range'),r=lookup(rows,range);state={w,b,a,rows,end,range,r};$('calc').style.setProperty('--weapon-color',weaponColors[w.name]);$('weaponswatch').style.setProperty('--dot',weaponColors[w.name]);$('flight').textContent=withUnit(r?r.t:NaN,3,'s');$('flightdrop').textContent=withUnit(r?Math.abs(r.drop):NaN,3,'m');$('flightvelocity').textContent=withUnit(r?r.v:NaN,2,'m/s');$('flightnote').textContent=Number.isFinite(range)&&range>=0?`Time to reach the entered range of ${range.toLocaleString('en-US',{maximumFractionDigits:8})} m.`:'Enter a valid target range to calculate flight time.';$('max').textContent=withUnit(end.x,2,'m');const delta=b.factor-1; $('velocity').textContent=`${b.v} m/s${delta>0?' (+)':delta<0?' (-)':''}`;$('velocity').className=delta>0?'increased':delta<0?'decreased':'';$('drag').textContent=String(a.drag);$('life').textContent=`${a.life} s`;let warn=[];if(!Number.isFinite(range)||range<0)warn.push('Enter a nonnegative distance.');if(range>end.x)warn.push('Range exceeds projectile lifetime. Extrapolated values are shown where available.');if(!r&&Number.isFinite(range)&&range>=0)warn.push(`Distance exceeds the ${duration}-second simulation.`);$('warning').textContent=warn.join(' ');contextNotes();table();draw()}
+function table(){let {rows,end}=state,step=+$('step').value,ds=[];if(customMode()&&end.x/step>1000)step=Math.ceil(end.x/1000/step)*step;for(let d=0;d<end.x;d+=step)ds.push(d);ds.push(end.x);$('simtable').innerHTML=ds.map(d=>{let r=lookup(rows,d);return `<tr><td>${fmt(d, d===end.x?2:0)}</td><td>${fmt(r.t,3)}</td><td>${fmt(r.v,2)}</td><td>${fmt(r.drop,3)}</td></tr>`}).join('')}
+let selectedTick=null,plotGeo=null,recordGeo=null,selectedRecord=D.records.length-1;
+function canvasSetup(id){const cv=$(id),box=cv.getBoundingClientRect();if(box.width<5||box.height<5)return null;const scale=window.devicePixelRatio||1;cv.width=Math.round(box.width*scale);cv.height=Math.round(box.height*scale);const c=cv.getContext('2d');c.scale(scale,scale);return {cv,c,W:box.width,H:box.height,L:58,R:box.width-18,T:18,B:box.height-39}}
+function axes(g,xlabels,ylabels,xTitle){const {c,L,R,T,B,H}=g;c.font='12px Times New Roman, Times, serif';c.strokeStyle='#dedede';c.fillStyle='#000000';c.lineWidth=1;c.setLineDash([]);xlabels.forEach((label,j)=>{const x=L+(R-L)*j/(xlabels.length-1);c.beginPath();c.moveTo(x,T);c.lineTo(x,B);c.stroke();c.textAlign='center';c.fillText(label,x,B+16)});ylabels.forEach((label,j)=>{const y=T+(B-T)*j/(ylabels.length-1);c.beginPath();c.moveTo(L,y);c.lineTo(R,y);c.stroke();c.textAlign='right';c.fillText(label,L-5,y+4)});c.textAlign='center';c.fillText(xTitle,(L+R)/2,H-3)}
+function marker(g,x,y,color='#000000'){const {c,T,B}=g;c.strokeStyle=color.toUpperCase()==='#FFFFFF'?'#000000':color;c.lineWidth=1;c.setLineDash([3,4]);c.beginPath();c.moveTo(x,T);c.lineTo(x,B);c.stroke();c.setLineDash([]);c.fillStyle=color;c.beginPath();c.arc(x,y,4.5,0,Math.PI*2);c.fill();c.strokeStyle='#333333';c.lineWidth=0.9;c.stroke()}
+function draw(){if(!state||$('calc').hidden)return;const g=canvasSetup('plot');if(!g)return;const {c,L,R,T,B}=g,key=$('chart').value,rows=state.rows.slice(0,state.end.i+1);$('chartnote').textContent=key==='drop'?'For scale, a player model is approximately 2 m tall.':'';const yval=p=>p[key];const ys=rows.map(yval).filter(Number.isFinite);const timeAxis=key==='x',xval=p=>timeAxis?p.t:p.x;const [min,max,step]=sharedScales[key],axis=sharedScales[timeAxis?'timeAxis':'distanceAxis'],xMax=axis[1];const X=x=>L+x/xMax*(R-L),Y=y=>B-(y-min)/(max-min)*(B-T);plotGeo={...g,X,Y,rows,xMax,timeAxis};axes(g,Array.from({length:(axis[1]-axis[0])/axis[2]+1},(_,j)=>String(axis[0]+j*axis[2])),Array.from({length:(max-min)/step+1},(_,j)=>String(max-j*step)+(timeAxis?' m':'')),timeAxis?'Time (s)':'Distance (m)');if(ys.length){c.strokeStyle=weaponColors[state.w.name];c.lineWidth=2;c.beginPath();rows.forEach((p,i)=>i?c.lineTo(X(xval(p)),Y(yval(p))):c.moveTo(X(xval(p)),Y(yval(p))));c.stroke()}if(state.r&&state.range>=0&&state.range<=state.end.x){c.strokeStyle='#8a8a8a';c.setLineDash([4,5]);c.beginPath();if(timeAxis){c.moveTo(L,Y(state.range));c.lineTo(R,Y(state.range))}else{c.moveTo(X(state.range),T);c.lineTo(X(state.range),B)}c.stroke();c.setLineDash([])}const i=Math.max(0,Math.min(state.end.i,selectedTick??state.r?.i??0));const p=rows[i];if(Number.isFinite(yval(p)))marker(g,X(xval(p)),Y(yval(p)),weaponColors[state.w.name]);$('tickscrub').max=state.end.i;$('tickscrub').value=i;$('plotread').innerHTML=`<div class="inspecthead">Tick ${i} / ${state.end.i} · actual simulated values</div><div class="inspectgrid">${[['Distance',p.x,'m'],['Time',p.t,'s'],['Velocity',p.v,'m/s'],['Drop',p.drop,'m'],['Acceleration',p.a,'m/s²']].map(([k,v,u])=>`<div><small>${k}</small><strong>${withUnit(v,6,u)}</strong></div>`).join('')}</div>`}
+function chooseTick(i){selectedTick=Math.max(0,Math.min(state.end.i,Math.round(i)));draw()}
+function hasRange(r){return !Number.isFinite(r.distance)&&Number.isFinite(r.lowerBound)&&Number.isFinite(r.upperBound)}
+function isBound(r){return !hasRange(r)&&!Number.isFinite(r.distance)&&Number.isFinite(r.upperBound)}
+function recordHeight(r){return hasRange(r)||isBound(r)?r.upperBound:r.distance}
+function recordLabel(r){return hasRange(r)?`${r.lowerBound.toLocaleString('en-US')}–${metersShort(r.upperBound,2)}`:isBound(r)?`≤ ${metersShort(r.upperBound,2)}`:Number.isFinite(r.distance)?metersShort(r.distance,0):"Unknown"}
+function recordMainValue(r){return hasRange(r)?metersShort(r.upperBound,2):recordLabel(r)}
+function recordClarification(r){return hasRange(r)?`Range: ${recordLabel(r)}`:isBound(r)?'Theoretical maximum; true distance unknown':''}
+function recordTableValue(r){return hasRange(r)?`${fmt(r.lowerBound,0)} to ${fmt(r.upperBound,2)}`:isBound(r)?`≤ ${fmt(r.upperBound,2)}`:Number.isFinite(r.distance)?fmt(r.distance,0):"Unknown"}
+function verifiedRecordHeight(r){return hasRange(r)||Number.isFinite(r.distance)?recordHeight(r):NaN}
+function activeRecordZoom(){return (D.recordViewOptions?.zoomWindows||[]).find(w=>w.id===$('recordwindow').value)}
+function recordList(){const key=$('recordwindow').value,zoom=activeRecordZoom();return D.records.map((r,i)=>({...r,index:i})).filter(r=>key==='all'||(zoom?r.date>=zoom.start&&r.date<=zoom.end:r.date.startsWith(key)))}
+function recordTableOrder(){const rows=[...D.records].reverse(),leader=rows.filter(r=>Number.isFinite(verifiedRecordHeight(r))).reduce((a,b)=>!a||verifiedRecordHeight(b)>verifiedRecordHeight(a)?b:a,null);return leader?[leader,...rows.filter(r=>r!==leader)]:rows}
+function recordDateLabel(r){return r.date+(r.time?` · ${r.time}`:r.dateApproximate?" (estimated)":"")}
+function recDate(serial){return new Date((serial-25569)*86400000).toISOString().slice(0,10)}
+function drawRecords(){if($('records').hidden)return;const g=canvasSetup('recordplot');if(!g)return;const {c,L,R,T,B}=g,rs=recordList(),zoom=activeRecordZoom(),axis=zoom?expandedScale(zoom.axis,Math.min(...rs.map(recordHeight).filter(Number.isFinite)),Math.max(...rs.map(recordHeight).filter(Number.isFinite))):sharedScales.recordAxis,lo=rs[0].serial,hi=Math.max(rs.at(-1).serial,lo+0.00001),dy=axis[1],low=axis[0],X=x=>L+(x-lo)/(hi-lo)*(R-L),Y=y=>B-(y-low)/(dy-low)*(B-T);recordGeo={...g,X,Y,rs};axes(g,Array.from({length:5},(_,j)=>(recDate(lo).slice(0,4)===recDate(hi).slice(0,4)?recDate(lo+(hi-lo)*j/4).slice(5):recDate(lo+(hi-lo)*j/4))),Array.from({length:(dy-low)/axis[2]+1},(_,j)=>fmt(dy-j*axis[2],0)+' m'),new Date((lo-25569)*86400000).getUTCFullYear()===new Date((hi-25569)*86400000).getUTCFullYear()?`Date (${recDate(lo).slice(0,4)})`:'Date');c.strokeStyle='#777777';c.lineWidth=1.5;c.beginPath();let prior=null;for(const r of rs){const yv=verifiedRecordHeight(r);if(!Number.isFinite(yv))continue;if(prior===null)c.moveTo(X(r.serial),Y(yv));else{c.lineTo(X(r.serial),Y(prior));c.lineTo(X(r.serial),Y(yv))}prior=yv}c.stroke();for(const r of rs){if(!Number.isFinite(recordHeight(r)))continue;drawRecordPoint(g,r,X(r.serial),Y(recordHeight(r)),false)}let r=rs.find(r=>r.index===selectedRecord)||rs.reduce((best,r)=>Math.abs(r.index-selectedRecord)<Math.abs(best.index-selectedRecord)?r:best);selectedRecord=r.index;if(Number.isFinite(recordHeight(r)))drawRecordPoint(g,r,X(r.serial),Y(recordHeight(r)),true);$('recordlegend').innerHTML=Object.keys(D.competitors).filter(name=>rs.some(r=>r.name===name)).concat([...new Set(rs.map(r=>r.name))].filter(name=>!D.competitors[name])).map(name=>`<span>${dot(competitorColors[name])}${esc(name)}</span>`).join('');$('recordscrub').min=rs[0].index;$('recordscrub').max=rs.at(-1).index;$('recordscrub').value=r.index;$('recordread').innerHTML=`<div class="inspecthead">Record ${r.index+1} of ${D.records.length} · ${dot(competitorColors[r.name])}${esc(r.name)}</div><div class="inspectgrid"><div><small>True Distance</small><strong class="record-distance-value">${recordMainValue(r)}</strong>${recordClarification(r)?`<small class="record-clarification">${recordClarification(r)}</small>`:''}</div>${Number.isFinite(r.displayedDistance)?`<div><small>Displayed Distance</small><strong class="record-distance-value">${metersShort(r.displayedDistance,0)}</strong></div>`:''}<div><small class="record-date-label">Recorded date &amp; time (ET)</small><strong>${esc(recordDateLabel(r))}</strong></div><div><small>Evidence</small><strong>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Source video</a>`:'No evidence link available'}</strong></div></div>${[r.notes,...r.comments].filter(Boolean).map(n=>`<p class="small note-body">${esc(n)}</p>`).join('')}`}
+function drawRecordPoint(g,r,x,y,selected){const {c}=g,color=competitorColors[r.name];if(selected){marker(g,x,y,color);return}c.beginPath();c.arc(x,y,4,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='#333333';c.lineWidth=0.8;c.stroke()}
+function chooseRecord(i){const rs=recordList();selectedRecord=Math.min(rs.at(-1).index,Math.max(rs[0].index,Math.round(i)));drawRecords()}
+function bindScrub(canvas,pick,keys){let dragging=false;canvas.addEventListener('pointerdown',e=>{dragging=true;canvas.setPointerCapture(e.pointerId);pick(e);e.preventDefault()});canvas.addEventListener('pointermove',e=>{if(dragging||e.pointerType==='mouse')pick(e)});for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{dragging=false});canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();keys(e.key)}})}
+function signed(n){return String(n).replace('-', '−')}
+function percent(before,after,d=2){const p=(after/before-1)*100;return `${p>=0?'+':'−'}${Math.abs(p).toFixed(d)}%`}
+function historyNotes(w){return D.balanceHistory.flatMap(h=>[...(h.velocityChanges||[]).filter(c=>c.weapon===w.name).map(c=>`${h.date}: base velocity ${c.after<c.before?'reduced':'increased'} from ${c.before} to ${c.after} m/s (${percent(c.before,c.after)}).${c.note?" "+c.note:""}`),...(h.displayChanges||[]).filter(c=>c.weapon===w.name).map(c=>`${h.date}: ${c.note}`)])}
+function contextNotes(){const {w,b,a}=state;$('barrelnote').textContent=`${b.type} barrel · ${b.factor}× base muzzle velocity`;$('ammonote').textContent=[a.note,a.detail].filter(Boolean).join(' ')}
+function dbNotes(w){return `<p class="context-note db-note">Released ${esc(w.releaseDate)} · <a href="${esc(w.releaseSource)}" target="_blank" rel="noopener noreferrer">EA release information</a></p>`+[...historyNotes(w),...(w.notes||[])].map(t=>`<p class="context-note db-note">${esc(t)}</p>`).join('')}
+function ammoRow(w,a){return `<tr><td>${esc(a.name)}</td><td>${a.drag}</td><td>${a.life}</td></tr>`}
+function dbAmmoNotes(w){const notes=[...new Set([...w.ammo.flatMap(a=>[a.note,a.detail]),...(w.ammoNotes||[])].filter(Boolean))];return notes.map(t=>`<p class="context-note db-note">${esc(t)}</p>`).join('')}
+function expandedScale(spec,lo,hi){let [min,max,step]=spec;return [min+Math.min(0,Math.floor((lo-min)/step))*step,max+Math.max(0,Math.ceil((hi-max)/step))*step,step]}
+function buildScales(weapons=D.weapons){const bounds={x:[0,0],drop:[0,0],v:[0,0],t:[0,0],a:[0,0]};for(const w of weapons)for(const b of w.barrels)for(const a of w.ammo){for(const r of simulate(b.v,a.drag).slice(0,Math.round(a.life*D.rate)+1)){for(const k in bounds){if(Number.isFinite(r[k])){bounds[k][0]=Math.min(bounds[k][0],r[k]);bounds[k][1]=Math.max(bounds[k][1],r[k])}}}}const scales=Object.fromEntries(Object.entries(bounds).map(([k,[lo,hi]])=>[k,expandedScale(D.chartScales[k],lo,hi)]));scales.distanceAxis=expandedScale(D.chartScales.distanceAxis,...bounds.x);scales.timeAxis=expandedScale(D.chartScales.timeAxis,...bounds.t);scales.recordAxis=expandedScale(D.chartScales.recordAxis,Math.min(...D.records.map(recordHeight).filter(Number.isFinite)),Math.max(...D.records.map(recordHeight).filter(Number.isFinite)));return scales}
+const currentScales=buildScales();let sharedScales=currentScales;
+function htmlTable(headers,rows){return `<div class="scroll"><table><thead><tr>${headers.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const profileLabel=p=>p==='standard'?'Standard':p==='match'?'Match-grade':p;
+function renderHistory(){ $('balance-history').innerHTML=D.balanceHistory.map(h=>{const paragraphs=[...(h.paragraphs||[])];if(h.initialDrag)paragraphs.unshift(`Original drag coefficients: ${signed(h.initialDrag.standard)} (Standard) and ${signed(h.initialDrag.match)} (Match Grade).`);if(h.dragChanges)paragraphs.unshift(h.dragChanges.map(c=>`${profileLabel(c.profile)} drag magnitude increased from ${Math.abs(c.before)} to ${Math.abs(c.after)} (${percent(Math.abs(c.before),Math.abs(c.after),0)}).`).join(' '));if(h.velocityChanges&&!h.velocityTable)paragraphs.push(h.velocityChanges.map(c=>`${c.weapon}: ${c.before} → ${c.after} m/s (${percent(c.before,c.after)}).${c.note?" "+c.note:""}`).join(' '));if(h.displayChanges)paragraphs.push(...h.displayChanges.map(c=>c.note));let table=h.launchVelocities?htmlTable(['Weapon','Base Velocity (m/s)'],h.launchVelocities.map(c=>[c.weapon,`${c.velocity}${c.qualifier?' ('+c.qualifier+')':''}`])):h.velocityTable?htmlTable(['Weapon','Before (m/s)','After (m/s)','Change'],h.velocityChanges.map(c=>[c.weapon,c.before,c.after,percent(c.before,c.after)])):'';return `<article><small>${esc(h.date)}</small><h3>${esc(h.title)}</h3>${paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}${table}${h.source?`<p class="context-note"><a href="${esc(h.source.url)}" target="_blank" rel="noopener noreferrer">${esc(h.source.label)}</a>.</p>`:''}</article>`}).join('');$('drag-history-note').textContent=D.balanceHistory.flatMap(h=>(h.dragChanges||[]).map(c=>`${profileLabel(c.profile)} drag magnitude increased from ${Math.abs(c.before)} to ${Math.abs(c.after)} on ${h.date}.`)).join(' ')}
+function renderConfig(){const values={life:D.defaults.projectileLifetime,rate:D.rate,gravity:signed(D.gravity),gravityMagnitude:Math.abs(D.gravity),standard:signed(D.dragProfiles.standard),match:signed(D.dragProfiles.match),simulationSeconds};document.querySelectorAll('[data-value]').forEach(el=>el.textContent=values[el.dataset.value]);renderHistory();$('historical-range-note').textContent=D.historicalRangeNote;const trueRecord=D.records.filter(r=>Number.isFinite(verifiedRecordHeight(r))).reduce((a,b)=>!a||verifiedRecordHeight(b)>verifiedRecordHeight(a)?b:a,null),displayRecord=D.displayedRecords.reduce((a,b)=>!a||a.distance<b.distance?b:a,null);$('true-record-label').textContent='True Distance';$('true-record').textContent=trueRecord?recordMainValue(trueRecord):'—';$('true-clarification').textContent=trueRecord?recordClarification(trueRecord):'';$('true-clarification').hidden=!$('true-clarification').textContent;$('true-holder').textContent=trueRecord?.name||'';if(trueRecord)selectedRecord=D.records.indexOf(trueRecord);$('display-record').textContent=displayRecord?metersShort(displayRecord.distance,0):'—';$('display-holder').textContent=displayRecord?.name||'';for(const [id,r] of [['true-holder',trueRecord],['display-holder',displayRecord]]){const holder=$(id),card=holder.closest('.metric'),color=r&&competitorColors[r.name];card.classList.toggle('record-winner',!!color);holder.classList.toggle('winner-name',!!color);if(color)card.style.setProperty('--winner-color',color);else card.style.removeProperty('--winner-color');}const monthKeys=[...new Set(D.records.map(r=>r.date.slice(0,7)))].filter(m=>!D.recordViewOptions?.hiddenMonths?.includes(m));const zooms=(D.recordViewOptions?.zoomWindows||[]).filter(w=>D.records.some(r=>r.date>=w.start&&r.date<=w.end));$('recordwindow').replaceChildren(new Option('All dates','all'),...monthKeys.map(m=>new Option(new Date(m+'-01T00:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}),m)),...zooms.map(w=>new Option(w.label,w.id)));$('range').value=D.defaults.range;$('chart').value=D.defaults.chart;$('step').value=D.defaults.distanceStep}
+function interactions(){bindScrub($('plot'),e=>{if(!plotGeo)return;const g=plotGeo,x=e.clientX-g.cv.getBoundingClientRect().left;const d=Math.max(0,(x-g.L)/(g.R-g.L)*g.xMax);if(g.timeAxis){if(d>state.end.t)return;chooseTick(d*D.rate);return}if(d>state.end.x)return;let r=lookup(g.rows,d);if(r&&r.i&&Math.abs(g.rows[r.i-1].x-d)<Math.abs(r.x-d))r=g.rows[r.i-1];if(r)chooseTick(r.i)},k=>chooseTick(k==='Home'?0:k==='End'?state.end.i:Number($('tickscrub').value)+(k==='ArrowRight'?1:-1)));$('tickscrub').oninput=()=>chooseTick(+$('tickscrub').value);$('tickprev').onclick=()=>chooseTick(+$('tickscrub').value-1);$('ticknext').onclick=()=>chooseTick(+$('tickscrub').value+1);bindScrub($('recordplot'),e=>{if(!recordGeo)return;const g=recordGeo,x=e.clientX-g.cv.getBoundingClientRect().left;let r=g.rs.reduce((best,r)=>Math.abs(g.X(r.serial)-x)<Math.abs(g.X(best.serial)-x)?r:best);chooseRecord(r.index)},k=>chooseRecord(k==='Home'?+ $('recordscrub').min:k==='End'?+ $('recordscrub').max:selectedRecord+(k==='ArrowRight'?1:-1)));$('recordscrub').oninput=()=>chooseRecord(+$('recordscrub').value);$('recordprev').onclick=()=>chooseRecord(selectedRecord-1);$('recordnext').onclick=()=>chooseRecord(selectedRecord+1);$('recordwindow').onchange=drawRecords;window.addEventListener('resize',drawRecords);document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{document.querySelector(`nav button[data-tab="${b.dataset.go}"]`).click();window.scrollTo(0,0)})}
+function dl(name,content,type){let url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const dbIconDefs=[
+{name:'Long barrel',view:'7 7 82 35',shape:'<rect x="10" y="28" width="76" height="8" fill="currentColor"/><rect x="10" y="25" width="13" height="14" fill="currentColor"/><path d="M69 17H81M75 11V23" fill="none" stroke="currentColor" stroke-width="3.2"/>'},
+{name:'Short barrel',view:'7 7 82 35',shape:'<rect x="10" y="28" width="45" height="8" fill="currentColor"/><rect x="10" y="25" width="13" height="14" fill="currentColor"/><path d="M38 17H50" fill="none" stroke="currentColor" stroke-width="3.2"/>'},
+{name:'Match Grade',view:'18 4 28 101',shape:'<path d="M24 65V35Q24 23 32 13Q40 23 40 35V65Z" fill="currentColor"/><rect x="24" y="68" width="16" height="5" fill="currentColor"/><path d="M25 79V93M32 79V102M39 79V93" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'},
+{name:'Tungsten Match',view:'18 4 28 101',shape:'<path d="M24 65V35Q24 23 32 13Q40 23 40 35V65Z" fill="currentColor"/><rect x="24" y="68" width="16" height="5" fill="currentColor"/><path d="M25 79V93M32 79V102M39 79V93" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><text x="32" y="52" font-size="14" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" fill="white">W</text>'},
+{name:'9.52x70mm Custom',view:'18 4 28 101',shape:'<path d="M20 65V35Q20 23 32 13Q44 23 44 35V65Z" fill="currentColor"/><rect x="20" y="68" width="24" height="5" fill="currentColor"/><path d="M25 81H39M28 88H36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'}
+];
+const iconIndex={long:0,short:1,match:2,tungsten:3,custom:4};
+function dbIcon(i,available=true){if(!available)return "";const d=dbIconDefs[i];return `<span class="db-icon db-icon-${i}" title="${d.name}" role="img" aria-label="${d.name}"><svg viewBox="${i===1?"7 7 51 35":d.view}" aria-hidden="true">${d.shape}</svg></span>`}
+function dbIcons(w){const available=new Set([...w.barrels,...w.ammo].map(a=>a.icon).filter(Boolean));return `<span class="db-summary-icons">${D.iconOrder.map(id=>dbIcon(iconIndex[id],available.has(id))).join('')}</span>`}
+function init(){renderConfig();$('gameversion').replaceChildren(...versions.map(v=>new Option(v.label,v.id)));$('gameversion').onchange=changeVersion;resetCustom();$('custom-limit-note').textContent=`Game simulation only. Velocity: >0–${D.customWeapon.maxVelocity.toLocaleString()} m/s; lifetime: one tick–${D.customWeapon.maxLife} s. Negative or zero drag; unstable inputs are rejected. Very long tables use larger distance steps.`;$('custommode').onchange=toggleCustom;for(const id of ['custom-v','custom-drag','custom-life'])$(id).oninput=update;changeVersion();$('weapon').onchange=()=>weaponChange();for(let id of ['barrel','ammo','range'])$(id).oninput=update;$('step').onchange=table;$('chart').onchange=draw;window.addEventListener('resize',draw);$('reset').onclick=()=>{$('range').value=D.defaults.range;if(customMode()){resetCustom();update()}else weaponChange()};$('csv').onclick=()=>dl(customMode()?'bf6-custom-simulation.csv':activeVersion.asOf?`bf6-simulation-${activeVersion.asOf}.csv`:'bf6-simulation.csv','tick,time_s,velocity_m_s,acceleration_m_s2,distance_m,drop_m,within_lifetime\n'+state.rows.map(r=>[r.i,r.t,r.v,r.a,r.x,r.drop,r.i<=state.end.i].join(',')).join('\n'),'text/csv');$('raw').onclick=()=>dl('bf6-weapon-data.json',JSON.stringify(CONFIG,null,2),'application/json');document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(n=>{n.classList.toggle('active',n===b);$(n.dataset.tab).hidden=n!==b});$('masthead').classList.toggle('compact',b.dataset.tab!=='cover');draw();drawRecords()});$('dblegend').innerHTML=D.iconOrder.map(id=>`<span>${dbIcon(iconIndex[id])}${dbIconDefs[iconIndex[id]].name}</span>`).join('');$('db').innerHTML=D.weapons.map(w=>`<details><summary><span class="db-summary"><span class="db-name">${dot(weaponColors[w.name],'weapon')}<b>${esc(w.name)}</b> · ${w.base} m/s</span>${dbIcons(w)}</span></summary>${dbNotes(w)}<h3>Barrels</h3><div class="scroll"><table><thead><tr><th>Barrel</th><th>Type</th><th>Multiplier</th><th>Velocity (m/s)</th></tr></thead><tbody>${w.barrels.map(b=>`<tr><td>${esc(b.name)}</td><td>${b.type}</td><td>${b.factor}</td><td>${b.v}</td></tr>`).join('')}</tbody></table></div><h3>Ammunition</h3><div class="scroll"><table><thead><tr><th>Ammo</th><th>Drag</th><th>Lifetime (s)</th></tr></thead><tbody>${w.ammo.map(a=>ammoRow(w,a)).join('')}</tbody></table></div>${dbAmmoNotes(w)}</details>`).join('');$('recordsbody').innerHTML=recordTableOrder().map(r=>`<tr><td>${dot(competitorColors[r.name])}${esc(r.name)}</td><td>${recordTableValue(r)}</td><td>${r.displayedDistance??"—"}</td><td>${esc(recordDateLabel(r))}</td><td>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Video</a>`:'—'}</td><td class="recordnote">${[r.notes,...r.comments].filter(Boolean).length?`<button class="note-toggle" data-note-index="${D.records.indexOf(r)}" aria-label="View notes for ${esc(r.name)}">View notes</button>`:"—"}</td></tr>`).join('');$('recordsbody').addEventListener('click',e=>{const b=e.target.closest('.note-toggle');if(!b)return;const r=D.records[Number(b.dataset.noteIndex)];$('record-note-title').textContent=r.name+' · Record notes';$('record-note-content').textContent=[r.notes,...r.comments].filter(Boolean).join('\n\n');$('record-note-dialog').showModal()});interactions()}
+init();
+</script></body></html>
